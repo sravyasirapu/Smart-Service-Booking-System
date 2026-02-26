@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4 text-center">Available Services</h2>
+<div class="row">
+    {% for service in services %}
+    <div class="col-md-4">
+        <div class="card mb-4 shadow-sm border-0">
+            <div class="card-body">
+                <h4 class="card-title text-primary">{{ service.name }}</h4>
+                <p class="card-text text-muted">{{ service.description }}</p>
+                <h5 class="text-dark font-weight-bold">${{ service.price }}</h5>
+                <hr>
+                <a href="{% url 'book_service' service.id %}" class="btn btn-outline-primary w-100">Book Now</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
